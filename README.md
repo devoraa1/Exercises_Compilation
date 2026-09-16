@@ -1,2 +1,2 @@
-# LaravelProject
-Laboratory Activity
+# Website Project
+Compilation of Lab Activities
