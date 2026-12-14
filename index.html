@@ -1,191 +1,194 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>JavaScript Activities - Ariane Jimaol</title>
-<link rel="stylesheet" href="style.css">
+    <title>JavaScript Activities - Indira Gandi Abitria</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<header id="intro">
-<div class="welcome-box">
-<h1>WELCOME TO MY JAVASCRIPT ACTIVITIES</h1>
-<h3>Submitted by: <strong>ARIANE JIMAOL</strong></h3>
-<p>Explore my JavaScript activities from Week 1, Week 2, and Week 3.</p>
-<button id="enterBtn" class="enter-btn">Enter Activities</button>
-</div>
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+    <div class="logo">JS Activities</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#week1">Week 1</a>
+        <a href="#week2">Week 2</a>
+        <a href="#week3">Week 3</a> <!-- ✅ ADDED -->
+    </nav>
 </header>
 
-<section class="activities-section" id="activities">
+<!-- ================= LANDING / HERO ================= -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h1>Welcome to My JavaScript Project</h1>
+        <p>Submitted by: Indira Gandi Abitria</p>
+        <button id="startBtn">Explore Activities</button>
+    </div>
+</section>
 
-<div class="section-title">My JavaScript Activities</div>
+<!-- ================= WEEK 1 ================= -->
+<section id="week1" class="content-section">
+    <h2>Week 1</h2>
 
-<div class="controls">
-<label>Navigate:</label>
-<select id="weekSelect">
-<option value="home">Home</option>
-<option value="week1">Week 1</option>
-<option value="week2">Week 2</option>
-<option value="week3">Week 3</option>
-</select>
+    <div class="activity">
+        <h3>Activity 1: Your First JavaScript Output</h3>
+        <button id="act1">Run Activity 1</button>
+    </div>
+
+    <div class="activity">
+        <h3>Activity 2: Variables and Data Types</h3>
+        <button id="act2">Run Activity 2</button>
+    </div>
+
+    <div class="activity">
+        <h3>Activity 3: Simple Calculator</h3>
+        <button id="act3">Run Activity 3</button>
+    </div>
+
+    <div class="activity">
+        <h3>Activity 4: User Input using prompt()</h3>
+        <button id="act4">Run Activity 4</button>
+    </div>
+
+    <div class="activity">
+        <h3>Activity 5: Conditional Statements</h3>
+        <button id="act5">Run Activity 5</button>
+    </div>
+
+    <div class="activity">
+        <h3>Activity 6: Loops</h3>
+        <button id="act6">Run Activity 6</button>
+    </div>
+
+    <div class="activity">
+        <h3>Activity 7: JavaScript and HTML Interaction</h3>
+        <button id="act7">Run Activity 7</button>
+    </div>
+</section>
+
+<!-- ================= WEEK 2 ================= -->
+<section id="week2" class="content-section">
+    <h2>Week 2</h2>
+
+    <div class="activity">
+        <h3>Activity 1: Change Background Color</h3>
+        <button id="w2act1">Change Background</button>
+    </div>
+
+    <div class="activity">
+        <h3>Activity 2: Dark Mode Toggle</h3>
+        <button id="w2act2">Toggle Dark Mode</button>
+    </div>
+
+    <div class="activity">
+        <h3>Activity 3: Add New List Items</h3>
+        <button id="w2act3">Add Item</button>
+        <ul id="itemList"></ul>
+    </div>
+
+    <div class="activity">
+        <h3>Activity 4: Remove Paragraph</h3>
+        <p id="removeMe">This paragraph will be removed.</p>
+        <button id="w2act4">Remove Paragraph</button>
+    </div>
+
+    <div class="activity">
+        <h3>Activity 5: Character Counter</h3>
+        <input type="text" id="textInput" placeholder="Type here...">
+        <p>Characters: <span id="charCount">0</span></p>
+    </div>
+
+    <div class="activity">
+        <h3>Activity 6: Simple Addition Calculator</h3>
+        <input type="number" id="num1" placeholder="First number">
+        <input type="number" id="num2" placeholder="Second number">
+        <button id="w2act6">Add</button>
+        <p>Result: <span id="result"></span></p>
+    </div>
+
+   <div class="activity">
+    <h3>Activity 7: Change Image</h3>
+
+    <div class="image-frame">
+        <img id="myImage"
+             src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d"
+             alt="Random Image">
+    </div>
+
+    <br>
+    <button id="w2act7">Change Image</button>
 </div>
 
-<!-- WEEK 1 -->
-<div class="grid" id="week1">
+    <div class="activity">
+        <h3>Activity 8: Mini To-Do List</h3>
+        <input type="text" id="todoInput" placeholder="Enter task">
+        <button id="addTodo">Add Task</button>
+        <ul id="todoList"></ul>
+    </div>
+</section>
 
-<div class="card"><h3>Activity 1</h3><p>Your First JavaScript Output</p><button id="activity1Btn">Run</button></div>
-<div class="card"><h3>Activity 2</h3><p>Variables and Data Types</p><button id="activity2Btn">Run</button></div>
-<div class="card"><h3>Activity 3</h3><p>Simple Calculator</p><button id="activity3Btn">Run</button></div>
-<div class="card"><h3>Activity 4</h3><p>User Input Using Prompt()</p><button id="activity4Btn">Run</button></div>
-<div class="card"><h3>Activity 5</h3><p>Conditional Statements</p><button id="activity5Btn">Run</button></div>
-<div class="card"><h3>Activity 6</h3><p>Loops (Basic)</p><button id="activity6Btn">Run</button></div>
-<div class="card"><h3>Activity 7</h3><p>JavaScript and HTML Interaction</p><button id="activity7Btn">Click Me</button></div>
+<!-- ================= WEEK 3 ================= -->
+<section id="week3" class="content-section">
+    <h2>Week 3</h2>
 
-</div>
+    <div class="activity">
+        <h3>Activity 1: Image Preview (Same Style)</h3>
 
+        <div class="image-frame">
+            <img id="week3Image"
+                 src="https://picsum.photos/400/250"
+                 alt="Week 3 Image">
+        </div>
 
-<!-- WEEK 2 -->
-<div class="grid" id="week2" style="display:none;">
+        <br>
+        <button onclick="document.getElementById('week3Image').src='https://picsum.photos/400/250?random=' + Math.random()">
+            Change Image
+        </button>
+    </div>
 
-<div class="card"><h3>Activity 8</h3><p>Change Background Color</p><button id="activity8Btn">Run</button></div>
-<div class="card"><h3>Activity 9</h3><p>Dark Mode Toggle</p><button id="activity9Btn">Run</button></div>
+    <div class="activity">
+        <h3>Activity 2: Live Name Display</h3>
+        <input type="text" id="nameInput" placeholder="Enter your name">
+        <p>Hello, <span id="displayName">---</span></p>
+    </div>
 
-<div class="card">
-<h3>Activity 10</h3>
-<p>Add New List Item</p>
-<button id="activity10Btn">Add Item</button>
-<ul id="listArea"></ul>
-</div>
-
-<div class="card">
-<h3>Activity 11</h3>
-<p>Remove Paragraph</p>
-<button id="activity11Btn">Remove</button>
-<p id="paraToRemove">This paragraph will be removed.</p>
-</div>
-
-<div class="card">
-<h3>Activity 12</h3>
-<p>Character Counter</p>
-<input type="text" id="activity12Input" placeholder="Type something...">
-<button id="activity12Btn">Count Characters</button>
-<div id="activity12Output" class="output"></div>
-</div>
-
-<div class="card">
-<h3>Activity 13</h3>
-<p>Addition Calculator</p>
-<input type="number" id="num1" placeholder="Enter number 1">
-<input type="number" id="num2" placeholder="Enter number 2">
-<button id="activity13Btn">Calculate</button>
-<div id="activity13Output" class="output"></div>
-</div>
-
-<div class="card">
-<h3>Activity 14</h3>
-<p>Change Image (Offline)</p>
-<button id="activity14Btn">Change Image</button>
-<img id="myImage" src="img1.jpg" width="130">
-</div>
-
-<div class="card">
-<h3>Activity 15</h3>
-<p>Mini To-Do List</p>
-<input type="text" id="todoInput" placeholder="Enter task">
-<button id="activity15Btn">Add Task</button>
-<ul id="todoList"></ul>
-</div>
-
-</div>
-
-
-<!-- WEEK 3 -->
-<div class="grid" id="week3" style="display:none;">
-
-<div class="card">
-
-<h3>Activity 16</h3>
-<p>Student Grade Calculator</p>
-
-<div class="grade-container">
-
-<!-- QUIZZES -->
-<div class="grade-container">
-
-<!-- QUIZZES -->
-<div class="grade-box">
-<h4>Quizzes Count (20%)</h4>
-
-<select id="quizCount">
-<option value="">Select</option>
-<option value="1">1</option>
-<option value="2">2</option>
-<option value="3">3</option>
-<option value="4">4</option>
-<option value="5">5</option>
-</select>
-
-<div id="quizInputs"></div>
-
-<button id="computeQuizBtn">Compute</button>
-<input type="text" id="quizScore" placeholder="Average" readonly>
-</div>
-
-
-<!-- EXAMS -->
-<div class="grade-box">
-<h4>Exams Count (30%)</h4>
-
-<select id="examCount">
-<option value="">Select</option>
-<option value="1">1</option>
-<option value="2">2</option>
-</select>
-
-<div id="examInputs"></div>
-
-<button id="computeExamBtn">Compute</button>
-<input type="text" id="examScore" placeholder="Average" readonly>
-</div>
-
-
-<!-- MCO -->
-<div class="grade-box">
-<h4>MCOs Count (50%)</h4>
-
-<select id="mcoCount">
-<option value="">Select</option>
-<option value="1">1</option>
-<option value="2">2</option>
-</select>
-
-<div id="mcoInputs"></div>
-
-<button id="computeMcoBtn">Compute</button>
-<input type="text" id="mcoScore" placeholder="Average" readonly>
-</div>
-
-</div>
-
-
-<div class="final-area">
-
-<button id="calculateGradeBtn">Calculate Final Grade</button>
-<button id="resetGradeBtn">Reset</button>
-
-<div id="gradeOutput"></div>
-
-</div>
-
-</div>
+    <div class="activity">
+        <h3>Activity 3: Button Click Counter</h3>
+        <button id="clickBtn">Click Me</button>
+        <p>Clicks: <span id="clickCount">0</span></p>
+    </div>
 
 </section>
 
-<footer>
-© 2026 Ariane Jimaol | JavaScript Activities
-</footer>
-
 <script src="script.js"></script>
+
+<!-- WEEK 3 SCRIPT (DOES NOT AFFECT OTHERS) -->
+<script>
+let count = 0;
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const nameInput = document.getElementById("nameInput");
+    const displayName = document.getElementById("displayName");
+    const clickBtn = document.getElementById("clickBtn");
+    const clickCount = document.getElementById("clickCount");
+
+    if (nameInput) {
+        nameInput.addEventListener("input", function () {
+            displayName.textContent = this.value || "---";
+        });
+    }
+
+    if (clickBtn) {
+        clickBtn.addEventListener("click", function () {
+            count++;
+            clickCount.textContent = count;
+        });
+    }
+
+});
+</script>
 
 </body>
 </html>
