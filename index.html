@@ -14,7 +14,7 @@
         <a href="#home">Home</a>
         <a href="#week1">Week 1</a>
         <a href="#week2">Week 2</a>
-        <a href="#week3">Week 3</a> <!-- ✅ ADDED -->
+        <a href="#week3">Week 3</a>
     </nav>
 </header>
 
@@ -112,8 +112,7 @@
 
     <div class="image-frame">
         <img id="myImage"
-             src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d"
-             alt="Random Image">
+             src="img1.jpg" width="130">
     </div>
 
     <br>
@@ -128,67 +127,54 @@
     </div>
 </section>
 
-<!-- ================= WEEK 3 ================= -->
+<!-- ADD THIS BELOW WEEK 2 -->
 <section id="week3" class="content-section">
     <h2>Week 3</h2>
 
     <div class="activity">
-        <h3>Activity 1: Image Preview (Same Style)</h3>
+        <h3>Activity 16: Dynamic Student Grade Calculator</h3>
 
-        <div class="image-frame">
-            <img id="week3Image"
-                 src="https://picsum.photos/400/250"
-                 alt="Week 3 Image">
+        <!-- QUIZZES -->
+        <div class="grade-box">
+            <h4>Quizzes (20%)</h4>
+            <input type="number" id="quiz1" placeholder="Quiz 1 Score">
+            <input type="number" id="quiz1Total" placeholder="Total Items">
+            <input type="number" id="quiz2" placeholder="Quiz 2 Score">
+            <input type="number" id="quiz2Total" placeholder="Total Items">
+            <button id="computeQuiz">Compute</button>
+            <p>Average: <span id="quizAvg">0</span></p>
         </div>
 
-        <br>
-        <button onclick="document.getElementById('week3Image').src='https://picsum.photos/400/250?random=' + Math.random()">
-            Change Image
-        </button>
-    </div>
+        <!-- EXAMS -->
+        <div class="grade-box">
+            <h4>Exams (30%)</h4>
+            <input type="number" id="exam1" placeholder="Exam 1 Score">
+            <input type="number" id="exam1Total" placeholder="Total Items">
+            <input type="number" id="exam2" placeholder="Exam 2 Score">
+            <input type="number" id="exam2Total" placeholder="Total Items">
+            <button id="computeExam">Compute</button>
+            <p>Average: <span id="examAvg">0</span></p>
+        </div>
 
-    <div class="activity">
-        <h3>Activity 2: Live Name Display</h3>
-        <input type="text" id="nameInput" placeholder="Enter your name">
-        <p>Hello, <span id="displayName">---</span></p>
-    </div>
+        <!-- MCO -->
+        <div class="grade-box">
+            <h4>MCOs (50%)</h4>
+            <input type="number" id="mco1" placeholder="MCO 1 Score">
+            <input type="number" id="mco1Total" placeholder="Total Items">
+            <input type="number" id="mco2" placeholder="MCO 2 Score">
+            <input type="number" id="mco2Total" placeholder="Total Items">
+            <button id="computeMCO">Compute</button>
+            <p>Average: <span id="mcoAvg">0</span></p>
+        </div>
 
-    <div class="activity">
-        <h3>Activity 3: Button Click Counter</h3>
-        <button id="clickBtn">Click Me</button>
-        <p>Clicks: <span id="clickCount">0</span></p>
+        <div class="grade-final">
+            <button id="finalGradeBtn">Calculate Final Grade</button>
+            <button id="resetGradeBtn">Reset</button> <!-- ✅ ADDED -->
+            <p>Final Grade: <span id="finalGrade">0</span></p>
+        </div>
     </div>
-
 </section>
 
 <script src="script.js"></script>
-
-<!-- WEEK 3 SCRIPT (DOES NOT AFFECT OTHERS) -->
-<script>
-let count = 0;
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const nameInput = document.getElementById("nameInput");
-    const displayName = document.getElementById("displayName");
-    const clickBtn = document.getElementById("clickBtn");
-    const clickCount = document.getElementById("clickCount");
-
-    if (nameInput) {
-        nameInput.addEventListener("input", function () {
-            displayName.textContent = this.value || "---";
-        });
-    }
-
-    if (clickBtn) {
-        clickBtn.addEventListener("click", function () {
-            count++;
-            clickCount.textContent = count;
-        });
-    }
-
-});
-</script>
-
 </body>
 </html>
