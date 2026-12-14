@@ -1,246 +1,145 @@
-document.addEventListener("DOMContentLoaded", function () {
+// Stores the details of all four Filipino recipes in an array
+const recipes = [
+{
+name: "Chicken Adobo",
+time: "45 minutes",
+level: "Easy",
+ingredients: "Chicken, soy sauce, vinegar, garlic, bay leaves, pepper",
+instructions:
+"Cook chicken with soy sauce and garlic. " +
+"Add vinegar, bay leaves, pepper, and water. " +
+"Simmer until tender.",
+image: "images/chicken adobo.jpg"
+},
+{
+name: "Pork Sinigang",
+time: "1 hour",
+level: "Medium",
+ingredients: "Pork, tamarind, tomatoes, radish, string beans, kangkong",
+instructions:
+"Boil pork until tender. Add tomatoes, tamarind, " +
+"radish, and string beans. Add kangkong before serving.",
+image: "images/pork sinigang.jpg"
+},
+{
+name: "Kare-Kare",
+time: "1 hour 30 minutes",
+level: "Hard",
+ingredients: "Beef, peanut butter, peanuts, eggplant, string beans, pechay",
+instructions:
+"Boil the meat until tender. Add peanut sauce " +
+"and vegetables. Cook until everything is tender.",
+image: "images/kare kare.jpg"
+},
+{
+name: "Lechon Kawali",
+time: "1 hour",
+level: "Medium",
+ingredients: "Pork belly, salt, garlic, bay leaves, pepper, cooking oil",
+instructions:
+"Boil pork until tender. Let it dry, then deep-fry " +
+"until golden and crispy. Slice and serve.",
+image: "images/lechon kawali.jpg"
+}
+];
 
-    // ================= LANDING =================
-    const startBtn = document.getElementById("startBtn");
-    startBtn.addEventListener("click", function () {
-        document.getElementById("week1")
-            .scrollIntoView({ behavior: "smooth" });
-    });
+// Displays recipe cards on the page
+function displayRecipes(list) {
+const cards = document.getElementById("cards");
 
+// Clears existing cards before displaying the new results
+cards.innerHTML = "";
 
-    // ================= WEEK 1 =================
+list.forEach(recipe => {
+    const card = document.createElement("div");
+    card.className = "card";
 
-    function activity1() {
-        console.clear();
-        alert("Welcome to JavaScript!");
-        console.log("This is my first JavaScript program.");
-    }
+    // Creates the card content, including the image and action buttons
+    card.innerHTML = `
+        <img src="${recipe.image}" alt="${recipe.name}">
+        <h2>${recipe.name}</h2>
+        <p>${recipe.time} | ${recipe.level}</p>
+        <button onclick="viewRecipe(${recipes.indexOf(recipe)})">
+            View Recipe
+        </button>
+        <button onclick="favorite(this)">
+            &#9734; Favorite
+        </button>
+    `;
 
-    function activity2() {
-        console.clear();
-        let name = "Indira Gandi";
-        let age = 21;
-        let isStudent = true;
-
-        console.log("Name:", name);
-        console.log("Age:", age);
-        console.log("Is Student:", isStudent);
-        console.log(`My name is ${name}, I am ${age} years old.`);
-    }
-
-    function activity3() {
-        console.clear();
-        let num1 = 58;
-        let num2 = 12;
-
-        console.log("num1 = 58");
-        console.log("num2 = 12");
-        console.log("Sum:", num1 + num2);
-        console.log("Difference:", num1 - num2);
-        console.log("Product:", num1 * num2);
-        console.log("Quotient:", num1 / num2);
-    }
-
-    function activity4() {
-        console.clear();
-
-        let userName = prompt("Enter your name:");
-        if (!userName) {
-            alert("You did not enter a name.");
-            return;
-        }
-
-        let favNumber = prompt("Enter your favorite number:");
-        if (!favNumber) {
-            alert("You did not enter a number.");
-            return;
-        }
-
-        alert(`Hello ${userName}! Your favorite number is ${favNumber}.`);
-    }
-
-    function activity5() {
-        console.clear();
-
-        let age = prompt("Enter your age:");
-        if (!age) {
-            alert("Please enter a valid age.");
-            return;
-        }
-
-        age = parseInt(age);
-
-        if (isNaN(age)) {
-            alert("That is not a number.");
-        } else if (age >= 18) {
-            alert("You are eligible.");
-        } else {
-            alert("You are not eligible.");
-        }
-    }
-
-    function activity6() {
-        console.clear();
-
-        console.log("For Loop (1 to 10):");
-        for (let i = 1; i <= 10; i++) {
-            console.log(i);
-        }
-
-        console.log("While Loop (10 to 1):");
-        let j = 10;
-        while (j >= 1) {
-            console.log(j);
-            j--;
-        }
-    }
-
-    function activity7() {
-        console.clear();
-        alert("Button Clicked!");
-    }
-
-    document.getElementById("act1").addEventListener("click", activity1);
-    document.getElementById("act2").addEventListener("click", activity2);
-    document.getElementById("act3").addEventListener("click", activity3);
-    document.getElementById("act4").addEventListener("click", activity4);
-    document.getElementById("act5").addEventListener("click", activity5);
-    document.getElementById("act6").addEventListener("click", activity6);
-    document.getElementById("act7").addEventListener("click", activity7);
-
-
-    // ================= WEEK 2 =================
-
-    const colors = ["#a2dcfdff", "#7de697ff", "#e5c786ff"];
-    let colorIndex = 0;
-
-    function changeBackground() {
-        document.body.classList.remove("dark-mode");
-        document.body.style.backgroundColor = colors[colorIndex];
-        colorIndex = (colorIndex + 1) % colors.length;
-    }
-
-    function toggleDarkMode() {
-        document.body.style.backgroundColor = "";
-        document.body.classList.toggle("dark-mode");
-    }
-
-    function addListItem() {
-        let li = document.createElement("li");
-        li.textContent = "New Item " +
-            (document.getElementById("itemList").children.length + 1);
-        document.getElementById("itemList").appendChild(li);
-    }
-
-    function removeParagraph() {
-        let p = document.getElementById("removeMe");
-        if (p) p.remove();
-    }
-
-    function characterCounter() {
-        document.getElementById("charCount").textContent =
-            this.value.length;
-    }
-
-    function calculateSum() {
-        let n1 = parseFloat(document.getElementById("num1").value) || 0;
-        let n2 = parseFloat(document.getElementById("num2").value) || 0;
-        document.getElementById("result").textContent = n1 + n2;
-    }
-
-    let imgIndex=0;
-    const images=["img1.jpg","img2.jpg","img3.jpg","img4.jpg"];
-    
-    function changeImage() {
-        console.clear();
-        const img = document.getElementById("myImage");
-        imgIndex=(imgIndex+1)%images.length;
-        img.src=images[imgIndex];
-    }
-
-    function addTodo() {
-        let input = document.getElementById("todoInput");
-        if (input.value.trim() !== "") {
-            let li = document.createElement("li");
-            li.textContent = input.value;
-            document.getElementById("todoList").appendChild(li);
-            input.value = "";
-        }
-    }
-
-    document.getElementById("w2act1").addEventListener("click", changeBackground);
-    document.getElementById("w2act2").addEventListener("click", toggleDarkMode);
-    document.getElementById("w2act3").addEventListener("click", addListItem);
-    document.getElementById("w2act4").addEventListener("click", removeParagraph);
-    document.getElementById("textInput").addEventListener("input", characterCounter);
-    document.getElementById("w2act6").addEventListener("click", calculateSum);
-    document.getElementById("w2act7").addEventListener("click", changeImage);
-    document.getElementById("addTodo").addEventListener("click", addTodo);
-
+    // Adds the completed recipe card to the page
+    cards.appendChild(card);
 });
 
-// ================= WEEK 3 =================
+}
 
-document.addEventListener("DOMContentLoaded", function () {
+// Searches recipe names based on the text entered by the user
+function searchRecipes() {
+const text = document
+.getElementById("search")
+.value
+.toLowerCase();
 
-    function getAverage(s1, t1, s2, t2) {
-        s1 = parseFloat(s1) || 0;
-        t1 = parseFloat(t1) || 1;
-        s2 = parseFloat(s2) || 0;
-        t2 = parseFloat(t2) || 1;
+// Filters the recipes to find names containing the search text
+const results = recipes.filter(recipe =>
+    recipe.name.toLowerCase().includes(text)
+);
 
-        return ((s1/t1 + s2/t2) / 2) * 100;
-    }
+displayRecipes(results);
 
-    const quizAvg = document.getElementById("quizAvg");
-    const examAvg = document.getElementById("examAvg");
-    const mcoAvg = document.getElementById("mcoAvg");
-    const finalGrade = document.getElementById("finalGrade");
+}
 
-    document.getElementById("computeQuiz")?.addEventListener("click", function () {
-        quizAvg.textContent = getAverage(
-            quiz1.value, quiz1Total.value,
-            quiz2.value, quiz2Total.value
-        ).toFixed(2);
-    });
+// Clears the search field and displays all recipes again
+function clearSearch() {
+document.getElementById("search").value = "";
+displayRecipes(recipes);
+}
 
-    document.getElementById("computeExam")?.addEventListener("click", function () {
-        examAvg.textContent = getAverage(
-            exam1.value, exam1Total.value,
-            exam2.value, exam2Total.value
-        ).toFixed(2);
-    });
+// Toggles the Favorite button between favorited and not favorited
+function favorite(button) {
+if (button.innerHTML.includes("Favorite")) {
+button.innerHTML = "Favorited";
+} else {
+button.innerHTML = "Favorite";
+}
+}
 
-    document.getElementById("computeMCO")?.addEventListener("click", function () {
-        mcoAvg.textContent = getAverage(
-            mco1.value, mco1Total.value,
-            mco2.value, mco2Total.value
-        ).toFixed(2);
-    });
+// Opens a modal window showing the selected recipe's full details
+function viewRecipe(index) {
+const recipe = recipes[index];
+const modal = document.createElement("div");
+modal.className = "modal";
+modal.style.display = "block";
 
-    document.getElementById("finalGradeBtn")?.addEventListener("click", function () {
-        let final =
-            (parseFloat(quizAvg.textContent) * 0.2) +
-            (parseFloat(examAvg.textContent) * 0.3) +
-            (parseFloat(mcoAvg.textContent) * 0.5);
+// Adds recipe information and buttons for closing the modal
+modal.innerHTML = `
+    <div class="modal-box">
+        <button class="close" onclick="this.parentElement.parentElement.remove()">
+            X
+        </button>
+        <h2>${recipe.name}</h2>
+        <p><b>Cooking Time:</b> ${recipe.time}</p>
+        <p><b>Difficulty:</b> ${recipe.level}</p>
+        <h3>Ingredients</h3>
+        <p>${recipe.ingredients}</p>
+        <h3>Instructions</h3>
+        <p>${recipe.instructions}</p>
+        <button onclick="this.parentElement.parentElement.remove()">
+            Close
+        </button>
+    </div>
+`;
 
-        finalGrade.textContent = final.toFixed(2);
-    });
+// Adds the modal to the webpage so the user can see it
+document.body.appendChild(modal);
 
-});
+}
 
-    // RESET BUTTON
-    document.getElementById("resetGradeBtn")?.addEventListener("click", function () {
+// Attempts to close the browser window and displays an exit message
+function exitApp() {
+window.close();
+alert("You can close this browser tab to exit RecipeBook.");
+}
 
-        // Clear inputs
-        document.querySelectorAll("#week3 input").forEach(input => input.value = "");
-
-        // Reset averages
-        document.getElementById("quizAvg").textContent = "0";
-        document.getElementById("examAvg").textContent = "0";
-        document.getElementById("mcoAvg").textContent = "0";
-
-        // Reset final grade
-        document.getElementById("finalGrade").textContent = "0";
-
-    });
+// Displays all recipes when the webpage first loads
+displayRecipes(recipes);

@@ -1,127 +1,125 @@
-html {
-    scroll-behavior: smooth;
-}
-
+/* Sets the overall appearance of the webpage */
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #8d8d8d;   /* change this to any color you like */
-    transition: background-color 0.3s ease;
+background: #f3e5d0;
+font-family: Arial, sans-serif;
+color: #5a3e2b;
+text-align: center;
+margin: 0;
+padding: 25px;
 }
 
-/* NAVBAR */
-.navbar {
-    position: fixed;
-    width: 100%;
-    top: 0;
-    background: #0d2158;
-    color: white;
-    display: flex;
-    justify-content: space-between;
-    padding: 15px 30px;
-    box-sizing: border-box;
-    z-index: 1000;
+/* Styles the main RecipeBook heading */
+h1 {
+font-family: Georgia, serif;
+font-size: 40px;
+margin: 5px;
 }
 
-.navbar a {
-    color: white;
-    text-decoration: none;
-    margin-left: 20px;
+/* Styles the subtitle below the main heading */
+.subtitle {
+font-size: 18px;
+margin-bottom: 20px;
 }
 
-/* HERO */
-.hero {
-    height: 100vh;
-    background: linear-gradient(135deg, #0f1935, #8120d1);
-    color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
+/* Adds spacing below the search section */
+.search {
+margin-bottom: 20px;
+text-align: center;
 }
 
-/* CONTENT */
-.content-section {
-    padding: 120px 20px 60px;
-    max-width: 900px;
-    margin: auto;
+/* Styles the search input field */
+input {
+width: 300px;
+padding: 10px;
+border: 1px solid #c69c6d;
+border-radius: 5px;
 }
 
-.activity {
-    background: #f9f5fc;
-    padding: 20px;
-    margin: 15px 0;
-    border-radius: 12px;
-}
-
+/* Gives all buttons a consistent color, size, and appearance */
 button {
-    padding: 8px 30px;
-    background: #83b5ee;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+background: #9a6b45;
+color: white;
+border: none;
+padding: 10px 15px;
+margin: 3px;
+border-radius: 5px;
+cursor: pointer;
 }
 
-button:hover {
-    background: #0b2a4d;
+/* Changes the button background when the mouse hovers over it */
+button {
+background: #765035;
 }
 
-/* DARK MODE */
-.dark-mode {
-    background-color: #121212 !important;
-    color: rgb(0, 0, 0);
+/* Arranges the recipe cards in two columns */
+.cards {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 15px;
+max-width: 850px;
+margin:auto;
 }
 
-.dark-mode .activity {
-    background-color: #fffcfc;
+/* Styles each individual recipe card */
+.card {
+background: #f0fff4;
+border: 1px solid #c69c6d;
+border-radius: 8px;
+padding: 12px;
 }
 
-.dark-mode .navbar {
-    background-color: #ffeded;
+/* Controls the size and appearance of images inside recipe cards */
+.card img {
+width: 100%;
+height: 180px;
+object-fit: cover;
+border-radius: 5px;
 }
 
-/* IMAGE FRAME */
-.image-frame {
-    width: 200px;
-    height: 130px;
-    margin: auto;
-    overflow: hidden;
-    border-radius: 12px;
-    border: 3px solid #080c1a;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+/* Styles recipe names inside the cards */
+.card h2 {
+font-family: Georgia, serif;
+margin: 10px 0 5px;
 }
 
-.image-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+/* Adjusts spacing around text inside recipe cards */
+.card p {
+margin: 5px;
 }
 
-/* ===== WEEK 3 GRADE CALCULATOR ===== */
-
-.grade-box {
-    background: #ffffff;
-    padding: 15px;
-    margin: 15px 0;
-    border-radius: 10px;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+/* Adds space above the Exit button */
+.exit {
+margin-top: 20px;
 }
 
-.grade-box input {
-    display: block;
-    margin: 5px 0;
-    padding: 8px;
-    width: 100%;
-    max-width: 250px;
+/* Creates the dark overlay behind the recipe details modal */
+.modal {
+display: none;
+position: fixed;
+left: 0;
+top: 0;
+width: 100%;
+height: 100%;
+background: rgba(0, 0, 0, 0.5);
 }
 
-.grade-box button {
-    margin-top: 10px;
+/* Styles the box containing the selected recipe's details */
+.modal-box {
+background: #f6f0ff;
+width: 500px;
+max-width: 85%;
+margin: 8% auto;
+padding: 20px;
+border-radius: 8px;
+text-align: left;
 }
 
-.grade-final {
-    margin-top: 20px;
-    text-align: center;
+/* Gives recipe titles inside the modal the Georgia font */
+.modal-box h2 {
+font-family: Georgia, serif;
+}
+
+/* Positions the modal's close button on the right */
+.close {
+float: right;
 }
