@@ -1,32 +1,76 @@
-<!DOCTYPE html>
-
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-    <title>RecipeBook - Filipino Recipes</title>
-    <!-- Connects the HTML page to the CSS design file -->
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CODELAB — Product Code Classifier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <!-- Main heading and subtitle -->
-    <h1>RecipeBook</h1>
-    <p class="subtitle">Filipino Recipe Collection</p>
-
-<!-- Search bar and buttons for finding or resetting recipes -->
-<div class="search">
-    <input type="text" id="search" placeholder="Search recipe...">
-    <button onclick="searchRecipes()">Search</button>
-    <button onclick="clearSearch()">Clear</button>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="#top"><span class="brand-icon">C<span>.</span></span><span><b>CODELAB</b><small>FINITE AUTOMATA</small></span></a>
+  <div class="side-label">WORKSPACE</div>
+  <nav>
+    <a class="active" href="#analyzer">⌁ &nbsp; Code analyzer</a>
+    <a href="#tests">▦ &nbsp; Test suite</a>
+    <a href="#reference">⌘ &nbsp; DFA reference</a>
+    <a href="#history">↺ &nbsp; Validation history</a>
+  </nav>
+  <div class="side-bottom"><div class="engine"><i></i><span><b>DFA engine online</b><small>Deterministic mode</small></span></div><small>CS302 · AUTOMATA THEORY<br>PRODUCT CODE CLASSIFIER</small></div>
+</aside>
+<main>
+<header class="topbar"><div>Workspace <span>/</span> <b>Code analyzer</b></div><div class="top-right"><label><i></i> SYSTEM READY</label><button id="theme" title="Toggle theme">☼</button></div></header>
+<section class="intro" id="top">
+ <div><div class="eyebrow">● DFA-POWERED VALIDATION</div><h1>Product Code <em>Classifier</em></h1><p>Analyze product identifiers, follow each state transition, and determine whether a code belongs to the defined formal language.</p></div>
+ <div class="class-count"><b>05</b><small>PRODUCT CLASSES</small></div>
+</section>
+<section class="stats">
+ <article><small>SUPPORTED FORMATS</small><strong>05</strong><span>EL · CL · FD · BK · FU</span></article>
+ <article><small>INPUT ALPHABET</small><strong>37</strong><span>26 letters · 10 digits · hyphen</span></article>
+ <article><small>VALIDATIONS RUN</small><strong id="total">00</strong><span>Checks in this session</span></article>
+ <article><small>ACCEPTED CODES</small><strong id="accepted">00</strong><span>Recognized by the DFA</span></article>
+</section>
+<section class="workspace" id="analyzer">
+ <article class="panel">
+  <div class="panel-head"><div><small>01 / INPUT</small><h2>Code analyzer</h2><p>Enter a product code to test it against the DFA.</p></div><span class="tag">LIVE VALIDATION</span></div>
+  <label class="field-label" for="code">PRODUCT IDENTIFIER</label>
+  <div class="input-wrap"><b>›</b><input id="code" placeholder="e.g. EL-2026-00125" autocomplete="off" spellcheck="false"><button id="clear" aria-label="Clear input">×</button></div>
+  <div class="hint">⌨ &nbsp;Uppercase letters, digits, and hyphens only</div>
+  <div class="actions"><button class="primary" id="analyze">Run DFA analysis <b>↗</b></button><button class="secondary" id="sample">Load sample</button></div>
+  <div class="result idle" id="result"><span class="result-icon" id="resultIcon">⌁</span><div><b id="resultTitle">Awaiting input</b><p id="resultText">Your validation result will appear here.</p></div><strong id="resultBadge">IDLE</strong></div>
+  <div class="prefixes"><div><b>SUPPORTED PREFIXES</b><a href="#reference">View all formats ↗</a></div><span>EL <small>Electronics</small></span><span>CL <small>Clothing</small></span><span>FD <small>Food</small></span><span>BK <small>Books</small></span><span>FU <small>Furniture</small></span></div>
+ </article>
+ <article class="panel">
+  <div class="panel-head"><div><small>02 / EXECUTION</small><h2>Transition trace</h2><p>Step-by-step movement through DFA states.</p></div><span class="tag" id="steps">0 STEPS</span></div>
+  <div class="trace-input"><small>INPUT STRING</small><code id="traceInput">—</code></div>
+  <div class="table-wrap"><table><thead><tr><th>STEP</th><th>SYMBOL</th><th>FROM STATE</th><th>TO STATE</th></tr></thead><tbody id="trace"><tr><td colspan="4" class="empty">Run an analysis to view the transition path.</td></tr></tbody></table></div>
+  <div class="legend"><span>● Valid transition</span><span>● Dead state</span><small>Final state determines acceptance</small></div>
+ </article>
+</section>
+<section class="panel" id="tests">
+ <div class="panel-head"><div><small>03 / VERIFICATION</small><h2>Test suite</h2><p>Predefined inputs covering valid and invalid product codes.</p></div><button class="secondary" id="runTests">Run all tests →</button></div>
+ <div class="test-grid" id="testGrid"></div><div class="test-summary" id="testSummary">13 test cases ready · Run the suite to verify the language.</div>
+</section>
+<section class="panel" id="reference">
+ <div class="panel-head"><div><small>04 / SPECIFICATION</small><h2>DFA reference</h2><p>Formal language definition and accepted product formats.</p></div><span class="tag">L = LEL ∪ LCL ∪ LFD ∪ LBK ∪ LFU</span></div>
+ <div class="formats">
+  <article><label>EL · 01</label><h3>Electronics</h3><code>EL-YYYY-NNNNN</code><p>Four-digit year and five-digit serial number.</p><small>^EL-[0-9]{4}-[0-9]{5}$</small></article>
+  <article><label>CL · 02</label><h3>Clothing</h3><code>CL-YYYY-NNNNN-SIZE</code><p>Five-digit serial; size XS, S, M, L, or XL.</p><small>^CL-[0-9]{4}-[0-9]{5}-(XS|S|M|L|XL)$</small></article>
+  <article><label>FD · 03</label><h3>Food</h3><code>FD-YYYY-MM-NNNN</code><p>Month from 01 to 12; four-digit batch.</p><small>^FD-[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{4}$</small></article>
+  <article><label>BK · 04</label><h3>Books</h3><code>BK-YYYY-NNNN-ED</code><p>Four-digit identifier; edition PB or HC.</p><small>^BK-[0-9]{4}-[0-9]{4}-(PB|HC)$</small></article>
+  <article><label>FU · 05</label><h3>Furniture</h3><code>FU-YYYY-NNNN-MAT</code><p>Four-digit identifier; material WD, MT, or PL.</p><small>^FU-[0-9]{4}-[0-9]{4}-(WD|MT|PL)$</small></article>
+ </div>
+ <div class="rules"><div><b>Alphabet (Σ)</b><span>A–Z · 0–9 · hyphen (-)</span></div><div><b>Year</b><span>Exactly four digits (0000–9999)</span></div><div><b>Leading zeros</b><span>Allowed in numeric fields</span></div><div><b>Recognition</b><span>Entire string must be accepted</span></div></div>
+</section>
+<section class="panel" id="history">
+ <div class="panel-head"><div><small>05 / SESSION LOG</small><h2>Validation history</h2><p>Your recent checks during this session.</p></div><button class="clear-history" id="clearHistory">Clear history</button></div>
+ <div id="historyList" class="history-empty">No validations yet. Analyze a code to start your history.</div>
+</section>
+<footer>CODELAB · PRODUCT CODE CLASSIFIER <span>Built for CS302 · Automata Theory and Formal Languages</span></footer>
+</main>
 </div>
-
-<!-- Container where JavaScript displays the recipe cards -->
-<div id="cards" class="cards"></div>
-
-<!-- Button for exiting the application -->
-<button class="exit" onclick="exitApp()">Exit</button>
-
-<!-- Connects the HTML page to the JavaScript functionality -->
 <script src="script.js"></script>
-
-</body>
-</html>
+</body></html>
